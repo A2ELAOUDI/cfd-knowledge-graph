@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+
+# Environment
+.env
+
+# Generated ontology files (regenerate with populate_graph.py)
+ontology/cfd_ontology_populated.ttl
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Visualisation outputs
+*.png
+!assets/
+!assets/*.png
+*.html
+cfd_kg.*
+reports/
+
+# pytest
+.coverage
+htmlcov/

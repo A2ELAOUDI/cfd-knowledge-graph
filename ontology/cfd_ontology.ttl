@@ -1,0 +1,655 @@
+@prefix cfd: <http://cfd-ontology.org/cfd#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# ============================================================
+# Ontology Header
+# ============================================================
+
+<http://cfd-ontology.org/cfd>
+    a owl:Ontology ;
+    dc:title "CFD Simulation Ontology" ;
+    dc:description "OWL2 ontology for Computational Fluid Dynamics simulation knowledge: solvers, boundary conditions, numerical schemes, physical phenomena, errors, and fixes." ;
+    dc:creator "Abdou El Aoudi" ;
+    dc:date "2024" ;
+    owl:versionInfo "1.0.0" .
+
+# ============================================================
+# Class Hierarchy
+# ============================================================
+
+# --- Top-level classes ---
+
+cfd:CFDSimulation
+    a owl:Class ;
+    rdfs:label "CFD Simulation" ;
+    rdfs:comment "A computational fluid dynamics simulation case." .
+
+cfd:Solver
+    a owl:Class ;
+    rdfs:label "Solver" ;
+    rdfs:comment "A numerical solver used to solve the governing PDE system." .
+
+cfd:BoundaryCondition
+    a owl:Class ;
+    rdfs:label "Boundary Condition" ;
+    rdfs:comment "A condition applied at a boundary patch of the computational domain." .
+
+cfd:PhysicalPhenomenon
+    a owl:Class ;
+    rdfs:label "Physical Phenomenon" ;
+    rdfs:comment "A physical process modelled in the simulation." .
+
+cfd:NumericalScheme
+    a owl:Class ;
+    rdfs:label "Numerical Scheme" ;
+    rdfs:comment "A discretisation scheme for a derivative operator." .
+
+cfd:Error
+    a owl:Class ;
+    rdfs:label "Error" ;
+    rdfs:comment "A convergence or stability issue that can occur during a CFD simulation." .
+
+cfd:Fix
+    a owl:Class ;
+    rdfs:label "Fix" ;
+    rdfs:comment "A corrective action that resolves a convergence or stability error." .
+
+cfd:PhysicalDomain
+    a owl:Class ;
+    rdfs:label "Physical Domain" ;
+    rdfs:comment "A real-world engineering application or geometry that the simulation models." .
+
+cfd:Parameter
+    a owl:Class ;
+    rdfs:label "Parameter" ;
+    rdfs:comment "A numerical control parameter used in solver settings or physical models." .
+
+# --- CFDSimulation subclasses ---
+
+cfd:OpenFOAMCase
+    a owl:Class ;
+    rdfs:subClassOf cfd:CFDSimulation ;
+    rdfs:label "OpenFOAM Case" ;
+    rdfs:comment "A CFD case using the OpenFOAM open-source solver suite." .
+
+cfd:FluentCase
+    a owl:Class ;
+    rdfs:subClassOf cfd:CFDSimulation ;
+    rdfs:label "ANSYS Fluent Case" ;
+    rdfs:comment "A CFD case using ANSYS Fluent commercial solver." .
+
+# --- Solver subclasses ---
+
+cfd:SteadySolver
+    a owl:Class ;
+    rdfs:subClassOf cfd:Solver ;
+    rdfs:label "Steady-State Solver" ;
+    rdfs:comment "A solver for steady-state (time-independent) flow problems." .
+
+cfd:TransientSolver
+    a owl:Class ;
+    rdfs:subClassOf cfd:Solver ;
+    rdfs:label "Transient Solver" ;
+    rdfs:comment "A solver for time-dependent (unsteady) flow problems." .
+
+cfd:MultiphaseSolver
+    a owl:Class ;
+    rdfs:subClassOf cfd:TransientSolver ;
+    rdfs:label "Multiphase Solver" ;
+    rdfs:comment "A transient solver capable of handling multiple immiscible fluid phases." .
+
+cfd:CompressibleSolver
+    a owl:Class ;
+    rdfs:subClassOf cfd:Solver ;
+    rdfs:label "Compressible Flow Solver" ;
+    rdfs:comment "A solver that accounts for fluid compressibility and density variations." .
+
+# --- BoundaryCondition subclasses ---
+
+cfd:InletBC
+    a owl:Class ;
+    rdfs:subClassOf cfd:BoundaryCondition ;
+    rdfs:label "Inlet Boundary Condition" ;
+    rdfs:comment "A boundary condition specifying flow entering the domain." .
+
+cfd:OutletBC
+    a owl:Class ;
+    rdfs:subClassOf cfd:BoundaryCondition ;
+    rdfs:label "Outlet Boundary Condition" ;
+    rdfs:comment "A boundary condition specifying flow leaving the domain." .
+
+cfd:WallBC
+    a owl:Class ;
+    rdfs:subClassOf cfd:BoundaryCondition ;
+    rdfs:label "Wall Boundary Condition" ;
+    rdfs:comment "A no-slip or slip boundary condition applied at a solid wall." .
+
+cfd:SymmetryBC
+    a owl:Class ;
+    rdfs:subClassOf cfd:BoundaryCondition ;
+    rdfs:label "Symmetry Boundary Condition" ;
+    rdfs:comment "A boundary condition enforcing flow symmetry across a plane." .
+
+# --- PhysicalPhenomenon subclasses ---
+
+cfd:Turbulence
+    a owl:Class ;
+    rdfs:subClassOf cfd:PhysicalPhenomenon ;
+    rdfs:label "Turbulence" ;
+    rdfs:comment "Chaotic fluid motion characterised by high Reynolds numbers." .
+
+cfd:MultiphaseFlow
+    a owl:Class ;
+    rdfs:subClassOf cfd:PhysicalPhenomenon ;
+    rdfs:label "Multiphase Flow" ;
+    rdfs:comment "Flow involving multiple immiscible fluid phases (e.g., water and air)." .
+
+cfd:SpeciesTransport
+    a owl:Class ;
+    rdfs:subClassOf cfd:PhysicalPhenomenon ;
+    rdfs:label "Species Transport" ;
+    rdfs:comment "Transport of chemical species through convection and diffusion." .
+
+cfd:PorousMedia
+    a owl:Class ;
+    rdfs:subClassOf cfd:PhysicalPhenomenon ;
+    rdfs:label "Porous Media" ;
+    rdfs:comment "Flow through porous structures, modelled by Darcy-Forchheimer equations." .
+
+cfd:ChemicalReaction
+    a owl:Class ;
+    rdfs:subClassOf cfd:PhysicalPhenomenon ;
+    rdfs:label "Chemical Reaction" ;
+    rdfs:comment "Reactive transport where species undergo chemical transformation." .
+
+cfd:HeatTransfer
+    a owl:Class ;
+    rdfs:subClassOf cfd:PhysicalPhenomenon ;
+    rdfs:label "Heat Transfer" ;
+    rdfs:comment "Transfer of thermal energy through conduction, convection, or radiation." .
+
+# --- NumericalScheme subclasses ---
+
+cfd:TemporalScheme
+    a owl:Class ;
+    rdfs:subClassOf cfd:NumericalScheme ;
+    rdfs:label "Temporal Discretisation Scheme" ;
+    rdfs:comment "A scheme for discretising the time derivative (ddtScheme in OpenFOAM)." .
+
+cfd:ConvectionScheme
+    a owl:Class ;
+    rdfs:subClassOf cfd:NumericalScheme ;
+    rdfs:label "Convection Scheme" ;
+    rdfs:comment "A scheme for discretising the convective flux (divScheme in OpenFOAM)." .
+
+cfd:GradientScheme
+    a owl:Class ;
+    rdfs:subClassOf cfd:NumericalScheme ;
+    rdfs:label "Gradient Scheme" ;
+    rdfs:comment "A scheme for computing spatial gradients (gradScheme in OpenFOAM)." .
+
+cfd:LaplacianScheme
+    a owl:Class ;
+    rdfs:subClassOf cfd:NumericalScheme ;
+    rdfs:label "Laplacian Scheme" ;
+    rdfs:comment "A scheme for discretising the Laplacian diffusion operator." .
+
+# --- Error subclasses ---
+
+cfd:DivergenceError
+    a owl:Class ;
+    rdfs:subClassOf cfd:Error ;
+    rdfs:label "Divergence Error" ;
+    rdfs:comment "A catastrophic instability where residuals grow unboundedly or become NaN/Inf." .
+
+cfd:OscillationError
+    a owl:Class ;
+    rdfs:subClassOf cfd:Error ;
+    rdfs:label "Oscillation Error" ;
+    rdfs:comment "A recurring oscillatory pattern in residuals that prevents convergence." .
+
+cfd:MeshQualityError
+    a owl:Class ;
+    rdfs:subClassOf cfd:Error ;
+    rdfs:label "Mesh Quality Error" ;
+    rdfs:comment "Poor mesh quality (high non-orthogonality, skewness) causing instability." .
+
+cfd:ConvergencePlateau
+    a owl:Class ;
+    rdfs:subClassOf cfd:Error ;
+    rdfs:label "Convergence Plateau" ;
+    rdfs:comment "Residuals stall at a non-converged level (typically species at 1e-4 in reactive flows)." .
+
+cfd:CourantNumberViolation
+    a owl:Class ;
+    rdfs:subClassOf cfd:DivergenceError ;
+    rdfs:label "Courant Number Violation" ;
+    rdfs:comment "The CFL condition is violated (Co > 1 for explicit time integration)." .
+
+# ============================================================
+# Object Properties
+# ============================================================
+
+cfd:uses_solver
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:CFDSimulation ;
+    rdfs:range cfd:Solver ;
+    rdfs:label "uses solver" ;
+    rdfs:comment "The simulation employs this solver." .
+
+cfd:has_boundary_condition
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:CFDSimulation ;
+    rdfs:range cfd:BoundaryCondition ;
+    rdfs:label "has boundary condition" ;
+    rdfs:comment "The simulation includes this boundary condition type." .
+
+cfd:models_phenomenon
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:CFDSimulation ;
+    rdfs:range cfd:PhysicalPhenomenon ;
+    rdfs:label "models phenomenon" ;
+    rdfs:comment "The simulation models this physical phenomenon." .
+
+cfd:uses_scheme
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:CFDSimulation ;
+    rdfs:range cfd:NumericalScheme ;
+    rdfs:label "uses scheme" ;
+    rdfs:comment "The simulation uses this numerical scheme." .
+
+cfd:may_cause_error
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:Solver ;
+    rdfs:range cfd:Error ;
+    rdfs:label "may cause error" ;
+    rdfs:comment "Misuse or improper setup of this solver may cause this error." .
+
+cfd:is_fixed_by
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:Error ;
+    rdfs:range cfd:Fix ;
+    rdfs:label "is fixed by" ;
+    rdfs:comment "This error is resolved by applying this fix." .
+
+cfd:requires_parameter
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:PhysicalPhenomenon ;
+    rdfs:range cfd:Parameter ;
+    rdfs:label "requires parameter" ;
+    rdfs:comment "This physical model requires this parameter to be specified." .
+
+cfd:recommended_for
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:Solver ;
+    rdfs:range cfd:PhysicalPhenomenon ;
+    rdfs:label "recommended for" ;
+    rdfs:comment "This solver is recommended for simulating this physical phenomenon." .
+
+cfd:appropriate_for
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:NumericalScheme ;
+    rdfs:range cfd:PhysicalPhenomenon ;
+    rdfs:label "appropriate for" ;
+    rdfs:comment "This numerical scheme is appropriate for discretising equations governing this phenomenon." .
+
+cfd:models_domain
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:CFDSimulation ;
+    rdfs:range cfd:PhysicalDomain ;
+    rdfs:label "models domain" ;
+    rdfs:comment "The simulation represents this real-world physical domain." .
+
+cfd:applies_fix
+    a owl:ObjectProperty ;
+    rdfs:domain cfd:CFDSimulation ;
+    rdfs:range cfd:Fix ;
+    rdfs:label "applies fix" ;
+    rdfs:comment "The simulation applies this corrective fix." .
+
+# ============================================================
+# Data Properties
+# ============================================================
+
+cfd:residual_threshold
+    a owl:DatatypeProperty ;
+    rdfs:domain cfd:Error ;
+    rdfs:range xsd:float ;
+    rdfs:label "residual threshold" ;
+    rdfs:comment "Residual level at which this error type is diagnosed." .
+
+cfd:Reynolds_number
+    a owl:DatatypeProperty ;
+    rdfs:domain cfd:CFDSimulation ;
+    rdfs:range xsd:float ;
+    rdfs:label "Reynolds number" ;
+    rdfs:comment "The Reynolds number characterising the flow regime." .
+
+cfd:porosity
+    a owl:DatatypeProperty ;
+    rdfs:domain cfd:PorousMedia ;
+    rdfs:range xsd:float ;
+    rdfs:label "porosity" ;
+    rdfs:comment "Volume fraction of void space (0 to 1)." .
+
+cfd:viscous_resistance
+    a owl:DatatypeProperty ;
+    rdfs:domain cfd:PorousMedia ;
+    rdfs:range xsd:float ;
+    rdfs:label "viscous resistance coefficient" ;
+    rdfs:comment "Darcy viscous resistance D [1/m²] in Darcy-Forchheimer model." .
+
+cfd:inertial_resistance
+    a owl:DatatypeProperty ;
+    rdfs:domain cfd:PorousMedia ;
+    rdfs:range xsd:float ;
+    rdfs:label "inertial resistance coefficient" ;
+    rdfs:comment "Forchheimer inertial resistance F [1/m] in Darcy-Forchheimer model." .
+
+cfd:max_courant_number
+    a owl:DatatypeProperty ;
+    rdfs:domain cfd:TransientSolver ;
+    rdfs:range xsd:float ;
+    rdfs:label "maximum Courant number" ;
+    rdfs:comment "Maximum Courant-Friedrichs-Lewy number for time step control." .
+
+cfd:under_relaxation_factor
+    a owl:DatatypeProperty ;
+    rdfs:domain cfd:Solver ;
+    rdfs:range xsd:float ;
+    rdfs:label "under-relaxation factor" ;
+    rdfs:comment "Under-relaxation factor (0 < URF ≤ 1) for pseudo-transient stabilisation." .
+
+cfd:parameter_name
+    a owl:DatatypeProperty ;
+    rdfs:domain cfd:Parameter ;
+    rdfs:range xsd:string ;
+    rdfs:label "parameter name" ;
+    rdfs:comment "The string identifier of this parameter in the case setup." .
+
+cfd:parameter_value
+    a owl:DatatypeProperty ;
+    rdfs:domain cfd:Parameter ;
+    rdfs:range xsd:string ;
+    rdfs:label "parameter value" ;
+    rdfs:comment "The value (or typical range) of this parameter." .
+
+# ============================================================
+# Individuals — Solvers
+# ============================================================
+
+cfd:interFoam
+    a owl:NamedIndividual, cfd:MultiphaseSolver ;
+    rdfs:label "interFoam" ;
+    rdfs:comment "OpenFOAM VOF multiphase solver using MULES for phase-fraction transport. For two immiscible, incompressible fluids." ;
+    cfd:max_courant_number "0.5"^^xsd:float ;
+    cfd:recommended_for cfd:VOF_multiphase ;
+    cfd:may_cause_error cfd:FPE_divergence ;
+    cfd:may_cause_error cfd:HighCourantNumber ;
+    cfd:may_cause_error cfd:PressureOscillation .
+
+cfd:simpleFoam
+    a owl:NamedIndividual, cfd:SteadySolver ;
+    rdfs:label "simpleFoam" ;
+    rdfs:comment "OpenFOAM SIMPLE algorithm solver for steady incompressible turbulent flow." ;
+    cfd:under_relaxation_factor "0.7"^^xsd:float ;
+    cfd:recommended_for cfd:RANS_turbulence ;
+    cfd:may_cause_error cfd:DivergenceError .
+
+cfd:pimpleFoam
+    a owl:NamedIndividual, cfd:TransientSolver ;
+    rdfs:label "pimpleFoam" ;
+    rdfs:comment "OpenFOAM PIMPLE (SIMPLE+PISO) algorithm for large time-step transient incompressible flow." ;
+    cfd:max_courant_number "5.0"^^xsd:float ;
+    cfd:recommended_for cfd:RANS_turbulence ;
+    cfd:may_cause_error cfd:OscillationError .
+
+cfd:rhoPimpleFoam
+    a owl:NamedIndividual, cfd:CompressibleSolver ;
+    rdfs:label "rhoPimpleFoam" ;
+    rdfs:comment "OpenFOAM PIMPLE-based solver for compressible flows including density variation." ;
+    cfd:recommended_for cfd:HeatTransfer ;
+    cfd:may_cause_error cfd:DivergenceError .
+
+cfd:fluent_species_solver
+    a owl:NamedIndividual, cfd:TransientSolver ;
+    rdfs:label "Fluent Species Transport Solver" ;
+    rdfs:comment "ANSYS Fluent solver with species transport model and UDF-coupled source terms for reactive flow." ;
+    cfd:recommended_for cfd:SpeciesTransport ;
+    cfd:recommended_for cfd:ChemicalReaction ;
+    cfd:recommended_for cfd:PorousMedia ;
+    cfd:may_cause_error cfd:ConvergencePlateau ;
+    cfd:may_cause_error cfd:SpeciesPlateau .
+
+# ============================================================
+# Individuals — Numerical Schemes
+# ============================================================
+
+cfd:vanLeer
+    a owl:NamedIndividual, cfd:ConvectionScheme ;
+    rdfs:label "van Leer" ;
+    rdfs:comment "Total-variation-diminishing (TVD) second-order convection scheme. Recommended for phase-fraction in VOF simulations." ;
+    cfd:appropriate_for cfd:VOF_multiphase .
+
+cfd:linearUpwind
+    a owl:NamedIndividual, cfd:ConvectionScheme ;
+    rdfs:label "linearUpwind" ;
+    rdfs:comment "Second-order upwind scheme. Accurate for momentum with limited numerical diffusion." ;
+    cfd:appropriate_for cfd:RANS_turbulence .
+
+cfd:upwind
+    a owl:NamedIndividual, cfd:ConvectionScheme ;
+    rdfs:label "upwind" ;
+    rdfs:comment "First-order upwind scheme. Highly diffusive but unconditionally stable. Use for initial runs only." ;
+    cfd:appropriate_for cfd:RANS_turbulence .
+
+cfd:Euler_ddt
+    a owl:NamedIndividual, cfd:TemporalScheme ;
+    rdfs:label "Euler" ;
+    rdfs:comment "First-order implicit Euler time-stepping. Stable for any time step size; standard for transient VOF." ;
+    cfd:appropriate_for cfd:MultiphaseFlow ;
+    cfd:appropriate_for cfd:SpeciesTransport .
+
+cfd:backward_ddt
+    a owl:NamedIndividual, cfd:TemporalScheme ;
+    rdfs:label "backward" ;
+    rdfs:comment "Second-order implicit backward differencing. More accurate than Euler; requires smaller time step for stability." ;
+    cfd:appropriate_for cfd:RANS_turbulence .
+
+cfd:GaussLinear
+    a owl:NamedIndividual, cfd:GradientScheme ;
+    rdfs:label "Gauss linear" ;
+    rdfs:comment "Second-order Gauss integration with linear interpolation for gradient computation." ;
+    cfd:appropriate_for cfd:RANS_turbulence ;
+    cfd:appropriate_for cfd:MultiphaseFlow .
+
+cfd:GaussLimitedLinear
+    a owl:NamedIndividual, cfd:GradientScheme ;
+    rdfs:label "Gauss limited linear" ;
+    rdfs:comment "Gradient-limited Gauss linear scheme. Reduces non-physical overshoots near sharp gradients." ;
+    cfd:appropriate_for cfd:MultiphaseFlow .
+
+# ============================================================
+# Individuals — Physical Phenomena
+# ============================================================
+
+cfd:VOF_multiphase
+    a owl:NamedIndividual, cfd:MultiphaseFlow ;
+    rdfs:label "VOF Multiphase" ;
+    rdfs:comment "Volume-of-Fluid method for tracking free surfaces between immiscible fluids. Phase fraction α ∈ [0,1]." .
+
+cfd:RANS_turbulence
+    a owl:NamedIndividual, cfd:Turbulence ;
+    rdfs:label "RANS Turbulence" ;
+    rdfs:comment "Reynolds-Averaged Navier-Stokes turbulence modelling (k-ε, k-ω SST)." .
+
+cfd:DarcyForchheimer
+    a owl:NamedIndividual, cfd:PorousMedia ;
+    rdfs:label "Darcy-Forchheimer" ;
+    rdfs:comment "Extended Darcy law including inertial effects: ∇p = μ·D·U + 0.5·ρ·F·|U|·U" ;
+    cfd:porosity "0.45"^^xsd:float ;
+    cfd:viscous_resistance "3.5e8"^^xsd:float ;
+    cfd:inertial_resistance "2.1e4"^^xsd:float ;
+    cfd:requires_parameter cfd:param_viscous_resistance ;
+    cfd:requires_parameter cfd:param_inertial_resistance ;
+    cfd:requires_parameter cfd:param_porosity .
+
+cfd:CO2_dissolution
+    a owl:NamedIndividual, cfd:ChemicalReaction ;
+    rdfs:label "CO₂ Dissolution (Calcocarbonic)" ;
+    rdfs:comment "CO₂ gas injection into limestone contactor triggering calcocarbonic equilibrium: CO₂ + H₂O + CaCO₃ ⇌ Ca²⁺ + 2HCO₃⁻. Requires tight species coupling." .
+
+# ============================================================
+# Individuals — Parameters
+# ============================================================
+
+cfd:param_viscous_resistance
+    a owl:NamedIndividual, cfd:Parameter ;
+    rdfs:label "Viscous Resistance D" ;
+    cfd:parameter_name "D" ;
+    cfd:parameter_value "3.5e8 [1/m²]" .
+
+cfd:param_inertial_resistance
+    a owl:NamedIndividual, cfd:Parameter ;
+    rdfs:label "Inertial Resistance F" ;
+    cfd:parameter_name "F" ;
+    cfd:parameter_value "2.1e4 [1/m]" .
+
+cfd:param_porosity
+    a owl:NamedIndividual, cfd:Parameter ;
+    rdfs:label "Porosity" ;
+    cfd:parameter_name "porosity" ;
+    cfd:parameter_value "0.45 [-]" .
+
+cfd:param_maxCo
+    a owl:NamedIndividual, cfd:Parameter ;
+    rdfs:label "maxCo" ;
+    cfd:parameter_name "maxCo" ;
+    cfd:parameter_value "0.5 (VOF), 5.0 (PIMPLE) [-]" .
+
+cfd:param_nOuterCorrectors
+    a owl:NamedIndividual, cfd:Parameter ;
+    rdfs:label "nOuterCorrectors" ;
+    cfd:parameter_name "nOuterCorrectors" ;
+    cfd:parameter_value "2-10 [-]" .
+
+# ============================================================
+# Individuals — Errors
+# ============================================================
+
+cfd:FPE_divergence
+    a owl:NamedIndividual, cfd:DivergenceError ;
+    rdfs:label "Floating Point Exception Divergence" ;
+    rdfs:comment "Residuals reach NaN or Inf, typically from unbounded Courant number in VOF simulation." ;
+    cfd:residual_threshold "1.0e15"^^xsd:float ;
+    cfd:is_fixed_by cfd:ReduceMaxCo ;
+    cfd:is_fixed_by cfd:ReduceTimeStep .
+
+cfd:HighCourantNumber
+    a owl:NamedIndividual, cfd:CourantNumberViolation ;
+    rdfs:label "High Courant Number" ;
+    rdfs:comment "maxCo exceeds recommended limit (>0.5 for interFoam MULES), causing GAMG stalling and eventual divergence." ;
+    cfd:residual_threshold "1.0"^^xsd:float ;
+    cfd:is_fixed_by cfd:ReduceMaxCo ;
+    cfd:is_fixed_by cfd:ReduceTimeStep .
+
+cfd:PressureOscillation
+    a owl:NamedIndividual, cfd:OscillationError ;
+    rdfs:label "Pressure Oscillation" ;
+    rdfs:comment "p_rgh residuals oscillate between high and low values, indicating pressure-velocity coupling issues." ;
+    cfd:residual_threshold "1.0e-2"^^xsd:float ;
+    cfd:is_fixed_by cfd:AddNonOrthCorrector ;
+    cfd:is_fixed_by cfd:SwitchSolverPCG .
+
+cfd:SpeciesPlateau
+    a owl:NamedIndividual, cfd:ConvergencePlateau ;
+    rdfs:label "Species Convergence Plateau" ;
+    rdfs:comment "Reactive species residuals (CO₂, Ca²⁺, HCO₃⁻) stall at ~1e-4 while flow equations converge to 1e-12. Caused by stiff source term coupling." ;
+    cfd:residual_threshold "1.0e-4"^^xsd:float ;
+    cfd:is_fixed_by cfd:ReduceURF ;
+    cfd:is_fixed_by cfd:ImproveSpeciesCoupling .
+
+cfd:MeshSkewness
+    a owl:NamedIndividual, cfd:MeshQualityError ;
+    rdfs:label "Mesh Skewness" ;
+    rdfs:comment "Highly skewed cells lead to large truncation errors and potential divergence in gradient computation." ;
+    cfd:is_fixed_by cfd:AddNonOrthCorrector .
+
+# ============================================================
+# Individuals — Fixes
+# ============================================================
+
+cfd:ReduceMaxCo
+    a owl:NamedIndividual, cfd:Fix ;
+    rdfs:label "Reduce maxCo" ;
+    rdfs:comment "Reduce maxCo in controlDict to ≤0.5 for interFoam (MULES). Automatically reduces time step to keep Co below threshold." .
+
+cfd:ReduceTimeStep
+    a owl:NamedIndividual, cfd:Fix ;
+    rdfs:label "Reduce Time Step" ;
+    rdfs:comment "Manually reduce deltaT in controlDict, or enable adjustTimeStep with smaller maxCo." .
+
+cfd:SwitchSolverPCG
+    a owl:NamedIndividual, cfd:Fix ;
+    rdfs:label "Switch to PCG/DIC Solver" ;
+    rdfs:comment "Replace GAMG with PCG+DIC preconditioner for pressure solver. Often more stable for ill-conditioned systems." .
+
+cfd:AddNonOrthCorrector
+    a owl:NamedIndividual, cfd:Fix ;
+    rdfs:label "Add Non-Orthogonal Correctors" ;
+    rdfs:comment "Set nNonOrthogonalCorrectors 2-3 in fvSolution PIMPLE dict to handle non-orthogonal meshes." .
+
+cfd:ReduceURF
+    a owl:NamedIndividual, cfd:Fix ;
+    rdfs:label "Reduce Under-Relaxation Factor" ;
+    rdfs:comment "Lower under-relaxation factors for species equations to 0.3-0.5 in Fluent to stabilise stiff source terms." .
+
+cfd:ImproveSpeciesCoupling
+    a owl:NamedIndividual, cfd:Fix ;
+    rdfs:label "Improve Species Source Term Coupling" ;
+    rdfs:comment "Implement linearised source term Jacobian in UDF (DEFINE_SOURCE) for implicit coupling. Reduces stiffness." .
+
+cfd:RefineLocalMesh
+    a owl:NamedIndividual, cfd:Fix ;
+    rdfs:label "Refine Local Mesh" ;
+    rdfs:comment "Increase mesh resolution in high-gradient regions using snappyHexMesh refinement levels or Fluent size functions." .
+
+# ============================================================
+# Individuals — Physical Domains
+# ============================================================
+
+cfd:LimestoneContactorCase
+    a owl:NamedIndividual, cfd:FluentCase ;
+    rdfs:label "Limestone Contactor" ;
+    rdfs:comment "ANSYS Fluent simulation of CO₂ injection into a packed limestone bed for drinking water remineralisation. Species: CO₂, Ca²⁺, HCO₃⁻. 3D porous media with calcocarbonic UDFs." ;
+    cfd:uses_solver cfd:fluent_species_solver ;
+    cfd:models_phenomenon cfd:DarcyForchheimer ;
+    cfd:models_phenomenon cfd:CO2_dissolution ;
+    cfd:models_phenomenon cfd:SpeciesTransport ;
+    cfd:uses_scheme cfd:Euler_ddt ;
+    cfd:models_domain cfd:LimestoneContactorDomain .
+
+cfd:DamBreakCase
+    a owl:NamedIndividual, cfd:OpenFOAMCase ;
+    rdfs:label "Dam Break" ;
+    rdfs:comment "OpenFOAM interFoam simulation of a 2D dam-break problem. Water column collapses under gravity; free surface tracked with VOF. Validated against Ritter analytical solution." ;
+    cfd:uses_solver cfd:interFoam ;
+    cfd:models_phenomenon cfd:VOF_multiphase ;
+    cfd:uses_scheme cfd:vanLeer ;
+    cfd:uses_scheme cfd:Euler_ddt ;
+    cfd:uses_scheme cfd:GaussLimitedLinear ;
+    cfd:models_domain cfd:DamBreakDomain .
+
+cfd:LimestoneContactorDomain
+    a owl:NamedIndividual, cfd:PhysicalDomain ;
+    rdfs:label "Limestone Contactor Domain" ;
+    rdfs:comment "Packed column geometry for drinking water treatment using CO₂ injection and limestone dissolution." .
+
+cfd:DamBreakDomain
+    a owl:NamedIndividual, cfd:PhysicalDomain ;
+    rdfs:label "Dam Break Domain" ;
+    rdfs:comment "Two-dimensional rectangular channel with an initial water column, representing dam failure hydrodynamics." .
